@@ -1,10 +1,11 @@
 *** Settings ***
 Library    Browser    jsextension=${EXECDIR}/resources/module.js
 
+Test Setup     Start Session
+Test Teardown  Finish Session
+
 *** Test Cases ***
 Deve tocar uma música no Parodify
-    New Browser    browser=chromium    headless=False
-    New Page       about:blank
     Mock My Song
     Go to          https://parodify.vercel.app/
     Get Text       css=.logged-user   contains    Fernando Papito
@@ -17,6 +18,14 @@ Deve tocar uma música no Parodify
     Pausar música  ${play}     ${musica}     ${pause}
 
 *** Keywords ***
+Start Session
+    New Browser    browser=chromium    headless=False
+    New Page       about:blank
+
+Finish Session
+    Take Screenshot
+    Close Browser
+
 Tocar música
     [Arguments]    ${play}     ${musica}     ${pause}
     Wait For Elements State    ${play}    visible    timeout=2s
