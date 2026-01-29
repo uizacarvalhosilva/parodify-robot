@@ -7,8 +7,9 @@ Deve tocar uma música no Parodify
     New Page       https://parodify.vercel.app/
     Get Text       css=.logged-user   contains    Fernando Papito
 
-    ${play}     Set Variable    xpath=//div[contains(@class, "song")]//h6[text()="Bughium"]/..//button[contains(@class, "play")]
-    ${pause}    Set Variable    xpath=//div[contains(@class, "song")]//h6[text()="Bughium"]/..//button[contains(@class, "pause")]
+    ${musica}  Set Variable    Bughium
+    ${play}     Set Variable    xpath=//div[contains(@class, "song")]//h6[text()=${musica}]/..//button[contains(@class, "play")]
+    ${pause}    Set Variable    xpath=//div[contains(@class, "song")]//h6[text()=${musica}]/..//button[contains(@class, "pause")]
 
     Tocar música  ${play}
     Pausar música  ${play}    ${pause}
